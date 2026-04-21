@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajan Surani — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #f5f3ec;
+    --paper-deep: #ebe8df;
+    --ink: #1a1a17;
+    --ink-soft: #6b665d;
+    --rule: #cfc9bb;
+    --accent: #d9582b;
+    --accent-soft: #f4b860;
+    --accent-cool: #2d6a8c;
+    --accent-contrast: #fbfaf5;
+    --accent-rgb: 217, 88, 43;
+  }
+  [data-theme="stone"] {
+    --paper: #f5f3ec;
+    --paper-deep: #ebe8df;
+    --ink: #1a1a17;
+    --ink-soft: #6b665d;
+    --rule: #cfc9bb;
+    --accent-contrast: #fbfaf5;
+  }
+  [data-theme="ivory"] {
+    --paper: #fbfaf5;
+    --paper-deep: #f1efe6;
+    --ink: #111;
+    --ink-soft: #676254;
+    --rule: #dcd7c7;
+    --accent-contrast: #fbfaf5;
+  }
+  [data-theme="charcoal"] {
+    --paper: #15140f;
+    --paper-deep: #1f1e18;
+    --ink: #f2efe4;
+    --ink-soft: #8e897b;
+    --rule: #3a3830;
+    --accent-contrast: #15140f;
+  }
+
+  /* Accent palettes — independent of theme */
+  [data-accent="terracotta"] {
+    --accent: #ff6b3d;
+    --accent-soft: #ffc371;
+    --accent-cool: #6fb4d4;
+    --accent-rgb: 255, 107, 61;
+  }
+  [data-accent="electric"] {
+    --accent: #7c5cff;
+    --accent-soft: #c4b1ff;
+    --accent-cool: #3be8b0;
+    --accent-rgb: 124, 92, 255;
+  }
+  [data-accent="signal"] {
+    --accent: #22c55e;
+    --accent-soft: #a3e635;
+    --accent-cool: #06b6d4;
+    --accent-rgb: 34, 197, 94;
+  }
+  [data-accent="magenta"] {
+    --accent: #ec4899;
+    --accent-soft: #fbbf24;
+    --accent-cool: #8b5cf6;
+    --accent-rgb: 236, 72, 153;
+  }
+  [data-accent="azure"] {
+    --accent: #3b82f6;
+    --accent-soft: #60d394;
+    --accent-cool: #f472b6;
+    --accent-rgb: 59, 130, 246;
+  }
+  [data-accent="sunset"] {
+    --accent: #f97316;
+    --accent-soft: #facc15;
+    --accent-cool: #f43f5e;
+    --accent-rgb: 249, 115, 22;
+  }
+
+  /* Light-theme accent fine-tuning for contrast */
+  [data-theme="stone"][data-accent="terracotta"] { --accent: #d9582b; --accent-soft: #f4b860; --accent-cool: #2d6a8c; --accent-rgb: 217, 88, 43; }
+  [data-theme="stone"][data-accent="electric"]   { --accent: #6d4dfa; --accent-soft: #a78bfa; --accent-cool: #0ea47a; --accent-rgb: 109, 77, 250; }
+  [data-theme="stone"][data-accent="signal"]     { --accent: #16a34a; --accent-soft: #84cc16; --accent-cool: #0891b2; --accent-rgb: 22, 163, 74; }
+  [data-theme="stone"][data-accent="magenta"]    { --accent: #db2777; --accent-soft: #eab308; --accent-cool: #7c3aed; --accent-rgb: 219, 39, 119; }
+  [data-theme="stone"][data-accent="azure"]      { --accent: #2563eb; --accent-soft: #14b8a6; --accent-cool: #ec4899; --accent-rgb: 37, 99, 235; }
+  [data-theme="stone"][data-accent="sunset"]     { --accent: #ea580c; --accent-soft: #eab308; --accent-cool: #e11d48; --accent-rgb: 234, 88, 12; }
+  [data-theme="ivory"][data-accent="terracotta"] { --accent: #c7421b; --accent-soft: #e89c3f; --accent-cool: #1f5775; --accent-rgb: 199, 66, 27; }
+  [data-theme="ivory"][data-accent="electric"]   { --accent: #5b3df5; --accent-soft: #8b5cf6; --accent-cool: #0b9b6f; --accent-rgb: 91, 61, 245; }
+  [data-theme="ivory"][data-accent="signal"]     { --accent: #15803d; --accent-soft: #65a30d; --accent-cool: #0e7490; --accent-rgb: 21, 128, 61; }
+  [data-theme="ivory"][data-accent="magenta"]    { --accent: #be185d; --accent-soft: #ca8a04; --accent-cool: #6d28d9; --accent-rgb: 190, 24, 93; }
+  [data-theme="ivory"][data-accent="azure"]      { --accent: #1d4ed8; --accent-soft: #0d9488; --accent-cool: #db2777; --accent-rgb: 29, 78, 216; }
+  [data-theme="ivory"][data-accent="sunset"]     { --accent: #c2410c; --accent-soft: #ca8a04; --accent-cool: #be123c; --accent-rgb: 194, 65, 12; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  a { color: inherit; }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  /* TWEAKS PANEL */
+  .tweaks {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    z-index: 100;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    font-family: 'Inter Tight', sans-serif;
+    width: 280px;
+    display: none;
+  }
+  .tweaks.open { display: block; }
+  .tweaks-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .tweaks-close {
+    background: none; border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--ink-soft);
+    padding: 0;
+    line-height: 1;
+  }
+  .tweaks-body { padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+  .tweaks-group { display: flex; flex-direction: column; gap: 8px; }
+  .tweaks-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .tweaks-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  .tweaks-options.six { grid-template-columns: repeat(6, 1fr); }
+  .tweaks-accent { padding: 0; height: 32px; position: relative; }
+  .tweaks-accent span { display: block; width: 100%; height: 100%; }
+  .tweaks-accent.active { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .tweaks-options.two { grid-template-columns: 1fr 1fr 1fr; }
+  .tweaks-btn {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 8px 10px;
+    cursor: pointer;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+    text-align: center;
+    transition: all .15s;
+  }
+  .tweaks-btn:hover { border-color: var(--ink); }
+  .tweaks-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .tweaks-swatch {
+    height: 28px;
+    position: relative;
+    padding: 0;
+  }
+  .tweaks-swatch.stone { background: #f5f3ec; border-color: #cfc9bb; color: #1a1a17; }
+  .tweaks-swatch.ivory { background: #fbfaf5; border-color: #dcd7c7; color: #111; }
+  .tweaks-swatch.charcoal { background: #15140f; color: #f2efe4; border-color: #3a3830; }
+  .tweaks-swatch.active {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .tweaks-footer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    border-top: 1px solid var(--rule);
+  }
+</style>
+
+<link rel="stylesheet" href="styles/studio.css?v=9">
+</head>
+<body>
+
+<div id="app"></div>
+
+
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="data.js"></script>
+<script type="text/babel" src="views/studio.jsx"></script>
+
+<script type="text/babel">
+  document.documentElement.dataset.theme = 'charcoal';
+  document.documentElement.dataset.accent = 'azure';
+
+  function renderApp() {
+    const root = document.getElementById('app');
+    if (!root._reactRoot) root._reactRoot = ReactDOM.createRoot(root);
+    const View = window.StudioView;
+    root._reactRoot.render(<View />);
+  }
+
+  function boot() {
+    if (!window.StudioView) return setTimeout(boot, 50);
+    renderApp();
+  }
+  boot();
+</script>
+</body>
+</html>
