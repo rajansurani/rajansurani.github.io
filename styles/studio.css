@@ -837,13 +837,19 @@
 .st-vsdk-code-body .vc { color: #5a6c92; font-style: italic; }
 
 @media (max-width: 760px) {
-  .st-vsdk { padding: 4% 4.5%; }
-  .st-vsdk-head { font-size: 20px; }
+  .st-vsdk { padding: 22px 20px; gap: 14px; }
+  .st-vsdk-nav-links { display: none; }
+  .st-vsdk-hero { flex: 0 0 auto; gap: 10px; }
+  .st-vsdk-head { font-size: 22px; max-width: none; }
+  .st-vsdk-sub { font-size: 12px; }
+  .st-vsdk-ctas { flex-wrap: wrap; }
   .st-vsdk-stats { grid-template-columns: repeat(2, 1fr); }
   .st-vsdk-stat { border-right: none; border-bottom: 1px solid var(--vs-line); }
   .st-vsdk-stat:nth-child(3) { border-bottom: none; }
   .st-vsdk-stat:nth-child(4) { border-bottom: none; }
   .st-vsdk-stat:nth-child(odd) { border-right: 1px solid var(--vs-line); }
+  .st-vsdk-stat-v { font-size: 20px; }
+  .st-vsdk-code-body { font-size: 10px; }
 }
 
 /* KEETO preview — Android finance app concept */
@@ -1401,12 +1407,33 @@
 }
 
 @media (max-width: 760px) {
-  .st-kto { grid-template-columns: 1fr; padding: 5% 5.5%; }
-  .st-kto-phone { max-width: 140px; }
-  .st-kto-head { font-size: 20px; }
-  .st-gta-panel { grid-template-columns: 1fr; }
-  .st-gta-rings { grid-template-columns: repeat(3, 1fr); }
-  .st-gta-head { font-size: 18px; }
+  /* Keeto */
+  .st-kto {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    gap: 22px;
+  }
+  .st-kto-meta { gap: 10px; }
+  .st-kto-head { font-size: 22px; max-width: none; }
+  .st-kto-sub { font-size: 12px; max-width: none; }
+  .st-kto-feat-row { font-size: 12px; }
+  .st-kto-phone { max-width: 200px; margin: 0 auto; }
+
+  /* Getactyv */
+  .st-gta { padding: 22px 20px; gap: 14px; }
+  .st-gta-hero { gap: 6px; }
+  .st-gta-head { font-size: 20px; max-width: none; }
+  .st-gta-panel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+  .st-gta-rings { padding: 14px 10px; }
+  .st-gta-ring { max-width: 84px; }
+  .st-gta-feedback { padding: 12px; }
+  .st-gta-fb-row { font-size: 11px; }
+  .st-gta-cta { padding: 12px 14px; }
+  .st-gta-cta-t { font-size: 20px; }
 }
 
 /* EXPERIENCE TIMELINE */
@@ -1792,8 +1819,20 @@
   .st-practice-card { grid-column: auto !important; }
   .st-work-card { grid-template-columns: 1fr; gap: 32px; }
   .st-metrics-grid { grid-template-columns: repeat(2, 1fr); }
-  .st-tl-item { grid-template-columns: 32px 1fr; }
-  .st-tl-date { grid-column: 2; display: flex; gap: 12px; align-items: baseline; }
+  .st-tl-item {
+    grid-template-columns: 32px 1fr;
+    column-gap: 24px;
+    row-gap: 8px;
+    padding: 28px 0;
+  }
+  .st-tl-date {
+    grid-column: 2;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .st-tl-body { grid-column: 2; }
   .st-contact-actions { grid-template-columns: 1fr; }
   .st-nav-links { display: none; }
 }
@@ -1846,17 +1885,51 @@
   .st-work-left h3 { font-size: clamp(28px, 7vw, 36px); }
   .st-work-win { grid-template-columns: 24px 1fr; font-size: 16px; padding: 10px 0; }
 
+  /* Work previews — drop the 4:3 frame on phones and let content define height */
+  .st-work-screen { aspect-ratio: auto; }
+  .st-work-screen-body { flex: 0 0 auto; }
+  .st-vsdk,
+  .st-kto,
+  .st-gta {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .st-placeholder { position: relative; inset: auto; min-height: 220px; }
+
   /* Experience */
   .st-exp { padding: 48px 0; }
-  .st-tl-item { gap: 16px; padding: 18px 0; grid-template-columns: 24px 1fr; }
+  .st-tl-item {
+    grid-template-columns: 22px 1fr;
+    column-gap: 16px;
+    row-gap: 6px;
+    padding: 22px 0;
+  }
   .st-tl-dot { width: 10px; height: 10px; }
-  .st-tl-date { flex-wrap: wrap; gap: 8px; }
+  .st-tl-date {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
   .st-tl-period { font-size: 11px; padding-top: 0; }
-  .st-tl-body h4 { font-size: 22px; }
-  .st-tl-co { font-size: 13px; margin-bottom: 10px; }
-  .st-tl-body p { font-size: 14px; }
-  .st-tl-win { grid-template-columns: 64px 1fr; gap: 10px; font-size: 13px; }
-  .st-tl-win-metric { font-size: 10px; }
+  .st-tl-body h4 { font-size: 22px; line-height: 1.15; }
+  .st-tl-co { font-size: 13px; margin-bottom: 12px; }
+  .st-tl-body p { font-size: 14px; line-height: 1.55; max-width: none; }
+  .st-tl-wins { gap: 4px; }
+  .st-tl-win {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 10px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .st-tl-win-metric {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    padding-top: 0;
+  }
 
   /* Practice */
   .st-practice { padding: 48px 0; }
@@ -1916,4 +1989,31 @@
   .st-name-last { align-self: flex-start; }
   .st-contact-big { font-size: clamp(40px, 11vw, 56px); }
   .st-nav-brand span { display: none; }
+
+  /* Track record — tighter for very small phones */
+  .st-tl-item {
+    grid-template-columns: 16px 1fr;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 18px 0;
+  }
+  .st-tl-dot { width: 9px; height: 9px; }
+  .st-tl-body h4 { font-size: 20px; }
+  .st-tl-co { font-size: 12px; }
+  .st-tl-body p { font-size: 13px; line-height: 1.55; }
+  .st-tl-win { padding: 8px 0; font-size: 13px; }
+  .st-tl-win-metric { font-size: 9px; }
+  .st-tl-period { font-size: 10px; }
+  .st-tl-duration { font-size: 10px; }
+
+  /* Work preview internals — tighter on tiny phones */
+  .st-vsdk { padding: 18px 16px; gap: 12px; }
+  .st-vsdk-head { font-size: 20px; }
+  .st-vsdk-stat-v { font-size: 18px; }
+  .st-kto { padding: 20px 16px; gap: 18px; }
+  .st-kto-head { font-size: 20px; }
+  .st-kto-phone { max-width: 170px; }
+  .st-gta { padding: 18px 16px; gap: 12px; }
+  .st-gta-head { font-size: 18px; }
+  .st-gta-cta { flex-wrap: wrap; gap: 8px; }
 }
